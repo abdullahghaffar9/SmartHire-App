@@ -337,15 +337,15 @@ class GeminiAIClient:
                 self.model = genai.GenerativeModel('gemini-pro')
                 
                 # Log successful initialization for monitoring/debugging
-                logger.info("✅ Gemini AI initialized successfully (Backup Tier - gemini-pro)")
+                logger.info("Gemini AI initialized successfully (Backup Tier - gemini-pro)")
             except Exception as e:
                 # Log initialization failure but don't raise error
                 # Allows system to continue to next tier or fallback
-                logger.error(f"❌ Failed to initialize Gemini: {e}")
+                logger.error(f"Failed to initialize Gemini: {e}")
                 self.model = None
         else:
             # Log missing API key as warning (expected in some deployments)
-            logger.warning("⚠️ GEMINI_API_KEY not found - Gemini unavailable")
+            logger.warning("GEMINI_API_KEY not found - Gemini unavailable")
 
     def is_available(self) -> bool:
         """
@@ -374,7 +374,7 @@ class GeminiAIClient:
         # Check if Gemini is available and try to use it
         if self.is_available():
             try:
-                logger.info("📤 Sending request to Gemini API...")
+                logger.info("Sending request to Gemini API...")
                 
                 # ============================================================
                 # BUILD ANALYSIS PROMPT FOR GEMINI
@@ -464,7 +464,7 @@ Provide your analysis in this exact JSON format (no other text before or after):
                 # Extract text content from API response object
                 response_text = response.text.strip()
                 
-                logger.info("✅ Gemini API response received")
+                logger.info("Gemini API response received")
                 
                 # Extract JSON from response using regex
                 # Handles: raw JSON, JSON with preamble, markdown-wrapped JSON, etc
@@ -473,7 +473,7 @@ Provide your analysis in this exact JSON format (no other text before or after):
                 if json_match:
                     # Parse matched JSON string into Python dict
                     analysis = json.loads(json_match.group())
-                    logger.info(f"✅ Gemini analysis successful - Match: {analysis.get('match_score', 0)}%")
+                    logger.info(f"Gemini analysis successful - Match: {analysis.get('match_score', 0)}%")
                     return analysis
                 else:
                     # If no JSON found, raise error to trigger fallback
@@ -484,8 +484,8 @@ Provide your analysis in this exact JSON format (no other text before or after):
                 # Log error details but don't re-raise
                 # This triggers fallback to keyword analysis
                 # Gemini failures are common: rate limits, API changes, etc
-                logger.error(f"❌ Gemini API error: {type(e).__name__}: {str(e)[:200]}")
-                logger.warning("⚠️ Falling back to keyword analysis")
+                logger.error(f"Gemini API error: {type(e).__name__}: {str(e)[:200]}")
+                logger.warning("Falling back to keyword analysis")
         
         # ============================================================
         # FALLBACK: INTELLIGENT KEYWORD ANALYSIS
@@ -555,7 +555,7 @@ Provide your analysis in this exact JSON format (no other text before or after):
         Uses sensible defaults and pattern matching to produce meaningful results
         """
         
-        logger.info("🔄 Using Super-Intelligent Fallback Analysis Engine")
+        logger.info("Using Super-Intelligent Fallback Analysis Engine")
         
         from collections import Counter
         
@@ -1951,7 +1951,7 @@ SmartHire Recruiting"""
             missing_skills_list = ["No critical gaps identified"]
         
         # Log detailed results
-        logger.info(f"✅ Super-Intelligent Fallback Analysis Complete:")
+        logger.info(f"Super-Intelligent Fallback Analysis Complete:")
         logger.info(f"   → Match Score: {final_score}%")
         logger.info(f"   → Skills Matched: {len(matched_skills_weighted)}/{len(matched_skills_weighted) + len(missing_skills_weighted)}")
         logger.info(f"   → Experience: {experience_years} years ({detected_level} level)")
@@ -2008,12 +2008,12 @@ class GroqAIClient:
             try:
                 # Initialize Groq client for API communication
                 self.client = Groq(api_key=self.api_key)
-                logger.info("✅ Groq AI initialized successfully (Primary Tier - Llama 3.1 70B)")
+                logger.info("Groq AI initialized successfully (Primary Tier - Llama 3.1 70B)")
             except Exception as e:
-                logger.error(f"❌ Failed to initialize Groq: {e}")
+                logger.error(f"Failed to initialize Groq: {e}")
                 self.api_key = None
         else:
-            logger.warning("⚠️ GROQ_API_KEY not found - Groq unavailable")
+            logger.warning("GROQ_API_KEY not found - Groq unavailable")
 
     def is_available(self) -> bool:
         """
