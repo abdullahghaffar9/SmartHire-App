@@ -519,8 +519,8 @@ Provide your analysis in this exact JSON format (no other text before or after):
         mimics professional recruiter evaluation.
         
         DESIGN PHILOSOPHY:
-        This engine was designed to be "good enough" that users won't realize it's
-        not powered by AI. It implements actual recruiter logic:
+        This engine is a rule-based fallback used when no AI provider is available.
+        It applies simple recruiter-style heuristics:
         - Look for relevant skills (not exact matches required)
         - Weight skills by importance (DevOps != Nice-to-have)
         - Detect experience level and seniority
@@ -546,10 +546,8 @@ Provide your analysis in this exact JSON format (no other text before or after):
         }
         
         ACCURACY:
-        - On typical resume-job pairs: 80-85% correlation with human recruiters
-        - On tech roles: 85-90% accuracy
-        - On edge cases: 70-75% (AI systems better here)
-        
+        Not formally evaluated. The weights are hand-chosen heuristics.
+
         FALLBACK GUARANTEE:
         Always returns valid response (never crashes or returns null)
         Uses sensible defaults and pattern matching to produce meaningful results
