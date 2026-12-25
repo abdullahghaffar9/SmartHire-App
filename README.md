@@ -41,14 +41,14 @@ A synthetic resume (senior engineer, 6 years, Python, FastAPI, Docker, PostgreSQ
 
 ```json
 {
-  "match_score": 72,
-  "key_strengths": ["Python", "R", "Fastapi", "Aws", "Postgresql", "Sql"],
+  "match_score": 62,
+  "key_strengths": ["Python", "FastAPI", "AWS", "PostgreSQL"],
   "missing_skills": ["React", "Kubernetes"],
-  "summary": "Candidate demonstrates good alignment with the position requirements (72% overall match). ... Development opportunities exist in React, Kubernetes. ..."
+  "summary": "Candidate demonstrates moderate alignment with the position requirements (62% overall match). ... Development opportunities exist in React, Kubernetes. ..."
 }
 ```
 
-The missing skills are correct, but "R" is a false positive: the resume does not mention R. See [Limitations](#limitations).
+Skills are matched as whole names, so "R" is not found inside "Docker" and "Java" is not found inside "JavaScript".
 
 ## API
 
@@ -63,7 +63,7 @@ Interactive documentation: `http://localhost:8000/docs`.
 ## Limitations
 
 - **The response does not say which tier produced it.** A score from the keyword fallback looks the same as one from an LLM. Adding a `source` field would make this transparent to the recruiter.
-- **Keyword matching is shallow.** Matching on short skill names produces false positives (the example above detects "R") and misses synonyms the list does not contain.
+- **Keyword matching is shallow.** It misses synonyms the list does not contain, and a skill that is also an everyday word, such as "Go", can match by accident.
 - **Not evaluated.** Neither the LLM tiers nor the fallback scorer have been compared with human screening decisions. Automated scoring of candidates can also carry bias, so results should support a recruiter, not replace one.
 - **Gemini model name.** The Gemini tier uses the `gemini-pro` model name, which may need updating to a current model.
 - **Single-file backend.** All backend logic lives in `backend/main.py`: about 700 lines of code inside roughly 3,600 lines, most of the rest being comments and docstrings. Splitting it into modules is a planned refactor.

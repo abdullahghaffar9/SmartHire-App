@@ -297,6 +297,19 @@ class EnhancedResumeAnalysisResponse(BaseModel):
 # ============================================================
 import google.generativeai as genai
 
+# How each skill is written, where capitalising the first letter would be wrong.
+SKILL_NAMES = {name.lower(): name for name in (
+    'JavaScript', 'TypeScript', 'PHP', 'MATLAB', 'PyTorch', 'TensorFlow', 'NumPy', 'NLP', 'FastAPI', 'NodeJS', 'NestJS',
+    'ASP.NET', 'AWS', 'GCP', 'DigitalOcean', 'HTML5', 'CSS3', 'iOS development', 'PostgreSQL', 'MySQL', 'MongoDB',
+    'DynamoDB', 'SQL', 'NoSQL', 'SQL Server', 'REST API', 'GraphQL', 'WebSockets', 'gRPC', 'GitLab CI', 'GitHub Actions',
+    'CircleCI', 'Travis CI', 'scikit-learn')}
+
+
+def mentions(text: str, skill: str) -> bool:
+    """Whole names only: 'r' is not in 'docker', and 'java' is not in 'javascript'."""
+    return re.search(rf"(?<![a-z0-9]){re.escape(skill)}s?(?![a-z0-9+#])", text) is not None
+
+
 
 class GeminiAIClient:
     """
@@ -866,17 +879,17 @@ Provide your analysis in this exact JSON format (no other text before or after):
                 # FILTER PHASE: Only process skills mentioned in job
                 # If this skill isn't required, we skip it
                 # (candidate can have extra skills we don't care about)
-                if skill in job_lower:
+                if mentions(job_lower, skill):
                     # This skill is REQUIRED by the job
                     # Add its weight to total possible points
                     total_weight += weight
                     
                     # MATCHING PHASE: Check if resume mentions this skill
-                    if skill in resume_lower:
+                    if mentions(resume_lower, skill):
                         # ✓ MATCH: Candidate has the required skill!
                         # Store for scoring and display
                         matched_skills_weighted.append({
-                            'skill': skill.title(),                        # Human readable name
+                            'skill': SKILL_NAMES.get(skill, skill.title()),                        # Human readable name
                             'category': category.replace('_', ' ').title(), # E.g. "Programming Languages"
                             'weight': weight                              # For debugging and ranking
                         })
@@ -886,7 +899,7 @@ Provide your analysis in this exact JSON format (no other text before or after):
                         # ✗ GAP: Skill required but candidate missing it
                         # This becomes a development opportunity for candidate
                         missing_skills_weighted.append({
-                            'skill': skill.title(),
+                            'skill': SKILL_NAMES.get(skill, skill.title()),
                             'category': category.replace('_', ' ').title(),
                             'weight': weight
                         })

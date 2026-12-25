@@ -715,38 +715,10 @@ export default function App() {
                 <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
                   SmartHire
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-400 truncate">AI-Powered Candidate Intelligence</p>
+                <p className="text-xs sm:text-sm text-slate-400 truncate">Resume screening</p>
               </div>
             </div>
 
-            {/* Right side badges */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
-              {/* AI Powered Badge */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-                className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-purple-500/10 border border-purple-500/30 rounded-lg hover:bg-purple-500/20 transition-colors"
-              >
-                <div className="flex items-center gap-1">
-                  <div className="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></div>
-                  <span className="text-xs font-semibold text-purple-300">Groq AI - Ultra-Fast</span>
-                </div>
-              </motion.div>
-
-              {/* Premium Badge */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-emerald-500/10 to-green-500/10 border border-emerald-500/40 rounded-lg hover:border-emerald-500/60 transition-colors"
-              >
-                <svg className="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                <span className="text-xs sm:text-sm font-semibold text-emerald-300">Premium</span>
-              </motion.div>
-            </div>
           </div>
         </div>
       </motion.div>
@@ -761,7 +733,7 @@ export default function App() {
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">How It Works</h2>
           <p className="text-slate-400 max-w-2xl mx-auto">
-            Our advanced AI system analyzes resumes with 3-tier intelligence for 100% reliability
+            A language model reads the resume against the job. If no model is available, a rule-based scorer takes over.
           </p>
         </div>
 
@@ -777,7 +749,7 @@ export default function App() {
             <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 mb-4">
               <FileText className="w-6 h-6 text-white" />
             </div>
-            <h3 className="text-lg font-semibold text-white mb-2">1. Upload Resume</h3>
+            <h3 className="text-lg font-semibold text-white mb-2">1. Upload a resume</h3>
             <p className="text-sm text-slate-400">
               Submit a PDF resume and paste the job description for evaluation
             </p>
@@ -796,9 +768,9 @@ export default function App() {
                 <path fillRule="evenodd" d="M7 2a1 1 0 012 0v1h2V2a1 1 0 112 0v1h2a2 2 0 012 2v2h1a1 1 0 110 2h-1v2h1a1 1 0 110 2h-1v2a2 2 0 01-2 2h-2v1a1 1 0 11-2 0v-1H9v1a1 1 0 11-2 0v-1H5a2 2 0 01-2-2v-2H2a1 1 0 110-2h1V9H2a1 1 0 010-2h1V5a2 2 0 012-2h2V2zM5 5h10v10H5V5z" clipRule="evenodd" />
               </svg>
             </div>
-            <h3 className="text-lg font-semibold text-white mb-2">2. AI Analysis</h3>
+            <h3 className="text-lg font-semibold text-white mb-2">2. Compare</h3>
             <p className="text-sm text-slate-400">
-              Groq AI evaluates fit in ~1 second using advanced LPU technology
+              The skills, experience and education in the resume are compared with what the job asks for
             </p>
           </motion.div>
 
@@ -812,7 +784,7 @@ export default function App() {
             <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-400 mb-4">
               <TrendingUp className="w-6 h-6 text-white" />
             </div>
-            <h3 className="text-lg font-semibold text-white mb-2">3. Get Insights</h3>
+            <h3 className="text-lg font-semibold text-white mb-2">3. Read the result</h3>
             <p className="text-sm text-slate-400">
               View match score, strengths, gaps, and ready-to-send email responses
             </p>
@@ -827,10 +799,10 @@ export default function App() {
           className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
           {[
-            { label: 'Ultra-Fast Processing', desc: '~1s analysis' },
-            { label: 'Smart AI System', desc: 'Groq + Fallback' },
-            { label: 'Accurate Scoring', desc: 'Generous evaluation' },
-            { label: 'Private Analysis', desc: 'Secure processing' }
+            { label: 'Language model first', desc: 'Llama 3.3 on Groq, then Gemini' },
+            { label: 'Rules as a backup', desc: 'Skills, experience, education' },
+            { label: 'Missing skills listed', desc: 'Not only a score' },
+            { label: 'A person decides', desc: 'The score is a starting point' }
           ].map((feature, i) => (
             <motion.div
               key={i}
@@ -1120,7 +1092,7 @@ export default function App() {
                 >
                   <div>
                     <h2 className="text-2xl sm:text-3xl font-bold mb-2">Analysis Results</h2>
-                    <p className="text-sm text-slate-400">Here's what our AI found</p>
+                    <p className="text-sm text-slate-400">How the resume matches the job</p>
                   </div>
 
                   {/* Match Score Card - Primary Results Display */}
@@ -1509,7 +1481,7 @@ export default function App() {
                     Ready to Evaluate
                   </h3>
                   <p className="text-slate-400 text-sm text-center max-w-xs">
-                    Upload a resume and job description to get AI-powered candidate insights
+                    Upload a resume and paste a job description to see how they match
                   </p>
                 </motion.div>
               )}
@@ -1534,12 +1506,12 @@ export default function App() {
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-white">SmartHire</h3>
-                    <p className="text-xs text-slate-400">AI Candidate Intelligence</p>
+                    <p className="text-xs text-slate-400">Resume screening</p>
                   </div>
                 </div>
                 <p className="text-sm text-slate-400 leading-relaxed">
-                  Lightning-fast resume analysis powered by Groq AI's LPU technology. 
-                  Evaluate candidate fit in under 2 seconds.
+                  Compares a resume with a job description and explains the match.
+                  It has not been tested against human recruiters, so a person should decide.
                 </p>
               </div>
 
@@ -1564,7 +1536,7 @@ export default function App() {
                     </div>
                     <div>
                       <p className="text-white font-medium">React + FastAPI</p>
-                      <p className="text-xs text-slate-500">Modern Stack</p>
+                      <p className="text-xs text-slate-500">Interface and API</p>
                     </div>
                   </div>
                 </div>
@@ -1586,7 +1558,7 @@ export default function App() {
                   </div>
                   <div>
                     <h5 className="text-white font-bold text-lg">Abdullah Ghaffar</h5>
-                    <p className="text-sm text-slate-400 mb-3">Full-Stack AI Engineer</p>
+                    <p className="text-sm text-slate-400 mb-3">Software and AI engineer</p>
                     <div className="flex gap-2">
                       <a href="https://github.com/abdullahghaffar9" target="_blank" rel="noopener noreferrer"
                          className="w-8 h-8 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg flex items-center justify-center transition-all hover:scale-110">
