@@ -2,8 +2,6 @@
 
 AI-assisted resume screening. Upload a candidate's PDF resume and paste a job description; SmartHire returns a match score, the candidate's key strengths, missing skills, a short assessment and a draft email to the candidate.
 
-**Live demo:** https://smarthire-abdullah.vercel.app
-
 ## How it works
 
 ```mermaid
